@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <HomeView />
+  <HomeView/>
 </template>
 
 <style scoped></style>
