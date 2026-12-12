@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+  import HomeView from './components/views/HomeView.vue';
 </script>
 
 <template>
-  <HelloWorld />
+  <HomeView />
 </template>
+
+<style scoped></style>
