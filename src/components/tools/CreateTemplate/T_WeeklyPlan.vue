@@ -2,17 +2,7 @@
 <script setup lang="ts"></script>
 <template>
     <section class="rounded-3xl border border-white bg-white/80 p-4 shadow-lg shadow-violet-100/60 ring-1 ring-violet-100 sm:p-6 lg:p-7">
-        <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <div class="mb-1 flex items-center gap-2">
-                    <span class="text-2xl">🎨</span>
-                    <h2 class="text-xl font-black text-slate-800 sm:text-2xl">計畫編輯區</h2>
-                </div>
-                <p class="text-sm font-medium text-slate-500">這裡是你的大畫布，放進任務來完成計畫吧！</p>
-            </div>
-            <span class="rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-extrabold text-emerald-700">🌱 新計畫</span>
-        </header>
-
+       
         <div class="overflow-hidden rounded-2xl border-2 border-dashed border-sky-200 bg-sky-50/70 p-3 sm:p-5">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-4 py-3 shadow-sm">
                 <div>
@@ -48,10 +38,6 @@
                     </div>
                 </div>
             </div>
-
-            <p class="mt-3 text-center text-xs font-medium text-sky-700 sm:text-sm">
-                👈 從左側挑選工具，開始打造專屬於你的計畫表！
-            </p>
         </div>
     </section>
 </template>

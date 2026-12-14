@@ -10,6 +10,7 @@ import {
   RectangleGroupIcon,
   Squares2X2Icon,
 } from '@heroicons/vue/24/outline'
+import BlockLibrary from './BlockLibrary.vue'
 
 const groups = [
   {
@@ -104,7 +105,9 @@ function labelOf(f: { key: string; label: string }) {
               </svg>
             </span>
           </summary>
-          <div class="grid grid-cols-2 gap-2 p-2 pt-0">
+          <BlockLibrary v-if="group.key === 'B'" />
+
+          <div v-else class="grid grid-cols-2 gap-2 p-2 pt-0">
             <button
               v-for="item in group.items"
               :key="item.label"

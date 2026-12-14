@@ -1,18 +1,11 @@
 <!-- 編輯區域：包含任務塊編輯區、任務小圖卡編輯區、保存、清空 -->
 <script setup lang="ts">
-
-
-// ---- 假資料：之後換成 store ----
-const trayCards = [
-  { emoji: '🌅', label: '起床', border: 'border-amber-400' },
-  { emoji: '🪥', label: '刷牙', border: 'border-amber-400' },
-  { emoji: '🏥', label: '早療課', border: 'border-orange-400' },
-  { emoji: '🍚', label: '吃晚餐', border: 'border-sky-500' },
-  { emoji: '🛁', label: '洗澡', border: 'border-sky-500' },
-  { emoji: '🌙', label: '睡覺', border: 'border-sky-500' },
-]
+import B_List from '../tools/TaskBlock/B_List.vue'
+import { usePlan } from '../../composables/usePlan'
+const { listTitle, listItems, usedCards, clearAll } = usePlan()
 function onSave() {} // TODO
-function onClear() {} // TODO
+function onClear() { clearAll() }
+
 </script>
 
 <template>
@@ -31,9 +24,10 @@ function onClear() {} // TODO
         <div class="overflow-hidden rounded-2xl border-2 border-dashed border-sky-200 bg-sky-50/70 p-3 mb-4 sm:p-5">
           <div role="region" aria-labelledby="canvas-title" aria-describedby="canvas-instructions" class="grid min-h-48 place-items-center rounded-2xl border-2 border-dashed border-stone-300 p-6 text-center">
             <h3 id="canvas-title" class="sr-only">計畫表畫布</h3>
-            <p id="canvas-instructions" class="text-sm font-medium text-sky-800 sm:text-base">
+            <p id="canvas-instructions" class="sr-only text-sm font-medium text-sky-800 sm:text-base">
                 從左側挑選工具，開始打造專屬於你的計畫表。
-            </p>         
+            </p>
+            <B_List v-model:title="listTitle" v-model:items="listItems" />
           </div>
           <!-- 測試 -->
           <!-- <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-4 py-3 shadow-sm">
@@ -79,11 +73,7 @@ function onClear() {} // TODO
                 aria-describedby="task-cards-instructions"
                 class="flex gap-2 overflow-x-auto pb-2 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
               >
-                <li
-                  v-for="c in trayCards" :key="c.label"
-                  class="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-xl border-[3px] bg-white text-slate-800"
-                  :class="c.border"
-                >
+              <li v-for="c in usedCards" :key="c.id" class="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-xl border-[3px] bg-white text-slate-800" :class="c.box">
                   <span aria-hidden="true" class="text-3xl leading-none">{{ c.emoji }}</span>
                   <span class="mt-1 text-sm">{{ c.label }}</span>
                 </li>
