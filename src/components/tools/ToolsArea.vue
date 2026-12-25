@@ -10,7 +10,7 @@ import {
   RectangleGroupIcon,
   Squares2X2Icon,
 } from '@heroicons/vue/24/outline'
-import BlockLibrary from './BlockLibrary.vue'
+import BlockLibrary from './CardIcons/BlockLibrary.vue'
 
 const groups = [
   {

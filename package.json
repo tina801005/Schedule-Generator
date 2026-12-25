@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "icons": "node src/components/tools/CardIcons/BuildIcons.mjs",
+    "predev": "npm run icons",
+    "prebuild": "npm run icons"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
@@ -15,6 +18,7 @@
     "vue": "^3.5.46"
   },
   "devDependencies": {
+    "@iconify-json/twemoji": "^1.2.5",
     "@types/node": "^26.6.6",
     "@vitejs/devtools": "^0.8.3",
     "@vitejs/devtools-rolldown": "^0.8.3",

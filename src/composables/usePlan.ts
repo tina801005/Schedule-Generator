@@ -1,6 +1,6 @@
 // 目前這張計畫表的內容（暫時的共用狀態；之後會併進 Pinia 的 workspace store）
 import { computed, ref } from 'vue'
-import { getCard, type TaskCard } from '../composables/BlockLibrary'
+import { getCard, type TaskCard } from './Cards'
 
 export interface ListItem {
   id: number

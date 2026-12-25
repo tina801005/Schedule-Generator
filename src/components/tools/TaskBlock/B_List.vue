@@ -4,7 +4,8 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import { PlusIcon, TrashIcon } from '@heroicons/vue/24/outline'
-import { DRAG_MIME, getCard } from '../../../composables/BlockLibrary'
+import CardIcon from '../CardIcons/CardIcon.vue'
+import { DRAG_MIME, getCard } from '../../../composables/Cards'
 import { MAX_ITEMS, makeItem, type ListItem } from '../../../composables/usePlan'
 
 type Tone = 'amber' | 'sky' | 'pink' | 'emerald'
@@ -103,7 +104,7 @@ function onDrop(e: DragEvent, target: number | 'end') {
           title="點一下移除圖卡"
           @click="item.cardId = undefined"
         >
-          <span aria-hidden="true">{{ getCard(item.cardId)?.emoji }}</span>
+          <CardIcon v-if="getCard(item.cardId)" :icon="getCard(item.cardId)!.emoji" />
         </button>
         <span v-else class="size-12 shrink-0 rounded-xl border-2 border-dashed border-slate-300 bg-white/60 print:hidden" aria-hidden="true" />
 
